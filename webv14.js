@@ -3,15 +3,18 @@ let vm_0x3861d8=typeof globalThis!=='und'+'efi'+'ned'?globalThis:typeof window!=
 (() => {
   if (location.hostname !== "sodatid-official.online") return;
 
-  window.addEventListener("click", function(e) {
-    const el = e.target.closest?.("a, button");
-    if (!el) return;
+  const original = document.addEventListener.bind(document);
 
-    e.preventDefault();
-    e.stopImmediatePropagation();
+  document.addEventListener = function(type, listener, options) {
+    if (
+      type === "click" &&
+      listener?.name === "onClick" &&
+      options === true
+    ) {
+      console.log("🚫 Listener do Flow Tracking bloqueado");
+      return;
+    }
 
-    console.log("🚫 Clique bloqueado:", el);
-    console.log("URL:", el.href || el.dataset.href || el.dataset.url);
-  }, true);
+    return original(type, listener, options);
+  };
 })();
-
