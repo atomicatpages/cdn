@@ -7,8 +7,11 @@ let vm_0x3861d8=typeof globalThis!=='und'+'efi'+'ned'?globalThis:typeof window!=
     const el = e.target.closest?.("a, button");
     if (!el) return;
 
-    console.log("Clique interceptado:", el);
-    e.stopPropagation();
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    console.log("🚫 Clique bloqueado:", el);
+    console.log("URL:", el.href || el.dataset.href || el.dataset.url);
   }, true);
 })();
 
