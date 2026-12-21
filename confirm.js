@@ -349,7 +349,7 @@
         loginButton.textContent = "Validando...";
   
         try {
-          const response = await fetch("https://api.clarityweb.ct.ws/webhook/login", {
+          const response = await fetch("https://api.atomicatpages.site/webhook/login", {
             method: "POST",
             headers: {
               "Content-Type": "application/json"
